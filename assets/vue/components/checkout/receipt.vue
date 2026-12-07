@@ -19,8 +19,7 @@
 </template>
 
 <script setup lang="ts">
-import {computed} from "vue";
-import {templateRef} from "@vueuse/core";
+import {computed, useTemplateRef} from "vue";
 import type CartItem from "../../../model/cart-item.ts";
 import {NumberFormatter} from "../../../components/number-formatter.ts";
 
@@ -28,7 +27,7 @@ const props = defineProps({
   price: {type: Number, required: true},
   cart: {type: Array<CartItem>, required: true},
 })
-const priceSum = templateRef('priceSum')
+const priceSum = useTemplateRef('priceSum')
 
 const groupedArticles = computed(() => props.cart)
 

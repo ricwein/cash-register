@@ -51,7 +51,7 @@ WORKDIR /app
 COPY ./assets ./assets
 COPY --from=php-base /app/vendor ./vendor
 COPY --from=php-base /app/public/bundles ./public/bundles
-COPY package.json package-lock.json tsconfig.json webpack.config.js postcss.config.js composer.json composer.lock ./
+COPY .npmrc package.json package-lock.json tsconfig.json webpack.config.mjs postcss.config.js composer.json composer.lock ./
 
 RUN npm install --force --frozen-lockfile --ignore-scripts
 
@@ -65,7 +65,7 @@ ARG APP_ENV
 ENV APP_ENV=${APP_ENV}
 
 RUN npm audit --audit-level=high
-RUN npm run $([ "${APP_ENV}" = "test" || "${APP_ENV}" = "dev" ] && echo "dev" || echo "build")
+RUN npm run $([ "${APP_ENV}" = "test" ] || [ "${APP_ENV}" = "dev" ] && echo "dev" || echo "build")
 
 
 ###################################
