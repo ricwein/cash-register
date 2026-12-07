@@ -47,7 +47,7 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(CategoryCrudController::class, 'Categories', 'fa-solid fa-list');
         yield MenuItem::linkTo(ProductCrudController::class, 'Products', 'fa-solid fa-list');
         yield MenuItem::section('Register');
-        yield MenuItem::linkToRoute('Export Receipts', 'fa-solid fa-receipt', 'receipt-export');
+        yield MenuItem::linkTo(ReceiptExportController::class, 'Export Receipts', 'fa-solid fa-receipt')->setAction('index');
         yield MenuItem::linkTo(PurchaseTransactionCrudController::class, 'Transactions', 'fa-solid fa-receipt');
         yield MenuItem::section('Setting');
         yield MenuItem::linkTo(SalesTaxCrudController::class, 'Taxes', 'fa-solid fa-percent');

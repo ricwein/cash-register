@@ -13,6 +13,7 @@
     "@symfony/ux-turbo": "file:vendor/symfony/ux-turbo/assets",
     "@symfony/ux-vue": "file:vendor/symfony/ux-vue/assets",
     "@symfony/webpack-encore": "^7.2.1",
+    "@vue/devtools-api": "^8.2.1",
     "@vue/tsconfig": "^0.9.0",
     "@vueuse/core": "^15.1.0",
     "@vueuse/sound": "^2.1.3",

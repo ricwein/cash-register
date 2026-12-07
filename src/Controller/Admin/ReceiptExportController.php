@@ -11,6 +11,7 @@ use App\Repository\PurchaseTransactionRepository;
 use App\Service\ReceiptGenerator;
 use DateInterval;
 use DateInvalidOperationException;
+use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminRoute;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\NotFoundExceptionInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -18,7 +19,6 @@ use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\UX\Chartjs\Builder\ChartBuilderInterface;
 use Symfony\UX\Chartjs\Model\Chart;
@@ -42,7 +42,7 @@ class ReceiptExportController extends AbstractController
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
      */
-    #[Route('/receipt-export', name: 'receipt-export')]
+    #[AdminRoute('/receipt-export', name: 'receipt_export')]
     public function index(Request $request): Response
     {
         $now = $this->clock->now();
